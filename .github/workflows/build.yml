@@ -1,0 +1,68 @@
+Ultimate Keyboard — Stage 1
+A real Android system keyboard (InputMethodService), written in Kotlin.
+Package com.example.ultimatekeyboard · min Android 8.0 (API 26) · no permissions · fully offline.
+
+What is implemented now (Stage 1)
+Genuine system keyboard: appears in Settings and works in other apps
+English QWERTY with number row
+Shift, double-tap caps lock, automatic capital at sentence start
+Two symbol pages; numeric layout for number/phone/date fields
+Backspace with hold-to-repeat (deletes a selection if one exists)
+Space; Enter adapts to the field (Go / Search / Send / Next / Done / new line)
+Keyboard-switch key (jumps to your next keyboard, else shows the picker)
+Haptic feedback (follows your phone's touch-feedback setting)
+Setup screen with enable / choose buttons, live status and a test field
+Nothing typed is stored, logged or sent anywhere. Password fields work normally.
+GitHub Actions workflow: unit tests, debug APK, automatic manifest check, on every push to main or manually
+Planned (NOT built yet)
+Malayalam layout · Manglish transliteration · more languages · fonts (Unicode styles) ·
+emoji/symbol library · 100+ themes and customisation · sounds · clipboard history ·
+word prediction/autocorrect · one-handed/floating mode · long-press characters ·
+Compose-based app screens.
+
+Known limits of Stage 1
+Debug APK only, signed with a throwaway debug key. Android may show a Play Protect warning.
+No emoji key, no suggestions, no long-press popups yet.
+Not tested on real devices by me. Please test in WhatsApp, Chrome, Gmail, etc. and report issues.
+Compiled and layout-checked against the Android API in my environment, but the full Gradle/APK
+build has not been run yet. The first GitHub build is the real test.
+Build the APK using only an Android phone
+Option A (easiest): upload the ZIP as one file
+In Chrome, open github.com and sign in (free account). Menu ⋮ → tick Desktop site.
+Tap + → New repository. Name it UltimateKeyboard, keep it Public, tick Add a README file, then Create repository.
+Add file → Upload files. Choose UltimateKeyboard.zip (do NOT unzip it). Tap Commit changes.
+Add file → Create new file. In the name box type exactly .github/workflows/build.yml (typing / creates the folders).
+Paste the full text of the workflow (file build.yml, delivered next to this ZIP). Tap Commit changes directly to main.
+Open the Actions tab. A run called Build Debug APK starts automatically (first run: about 5-10 minutes). If it asks you to enable workflows, tap the green button.
+Open the finished run (green tick). Scroll to Artifacts and tap UltimateKeyboard-debug-apk to download a ZIP.
+Unzip it with the Files app and tap app-debug.apk to install (allow "Install unknown apps" for your browser/Files app when asked).
+The workflow detects the ZIP in the repo root and builds from it. You can also run it manually:
+Actions → Build Debug APK → Run workflow.
+
+Option B: normal project files (Codespaces, in the browser)
+Repo → Code → Codespaces → Create codespace. In its terminal run
+unzip UltimateKeyboard.zip && cp -r UltimateKeyboard/. . && rm -r UltimateKeyboard UltimateKeyboard.zip
+(after uploading the ZIP via the file explorer), then commit and push. Same workflow, same result.
+
+Turn it on
+Open Ultimate Keyboard → Enable keyboard → switch it on (accept the standard Android warning).
+Back in the app → Choose keyboard → select Ultimate Keyboard.
+Tap the test field and type.
+If the build fails
+Open the failed run, tap the red step, copy the last ~40 lines of the log and send them to Claude.
+
+Release builds (later)
+Generate a keystore once (keytool -genkeypair ...), store it and its passwords as GitHub
+Secrets, and have the workflow decode it at build time. Never commit keystores or passwords
+(.gitignore already excludes *.jks / *.keystore).
+
+Privacy
+No permissions, no internet access, no analytics, no storage of typed text.
+
+Structure
+.github/workflows/build.yml     CI: tests + debug APK
+app/src/main/.../KeyboardService.kt   the InputMethodService
+app/src/main/.../KeyboardView.kt      on-screen keyboard
+app/src/main/.../KeyLayouts.kt        layout data (unit tested)
+app/src/main/.../MainActivity.kt      setup screen
+app/src/test/...KeyLayoutsTest.kt     unit tests
